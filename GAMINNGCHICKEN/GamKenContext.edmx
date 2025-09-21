@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GamingChickenModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Cat_ID" />
+          </Key>
+          <Property Name="Cat_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Cat_Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Gamken">
+          <Key>
+            <PropertyRef Name="Gamken_ID" />
+          </Key>
+          <Property Name="Gamken_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Markings" Type="nvarchar" MaxLength="50" />
+          <Property Name="BroodCock" Type="nvarchar" MaxLength="50" />
+          <Property Name="BMarkings" Type="nvarchar" MaxLength="50" />
+          <Property Name="Owner1" Type="nvarchar" MaxLength="50" />
+          <Property Name="Pullets" Type="nvarchar" MaxLength="50" />
+          <Property Name="FMarkings" Type="nvarchar" MaxLength="50" />
+          <Property Name="Owner2" Type="nvarchar" MaxLength="50" />
+          <Property Name="Date" Type="nvarchar" MaxLength="50" />
+          <Property Name="Gamken_Category_ID" Type="int" />
+        </EntityType>
+        <EntityContainer Name="GamingChickenModelStoreContainer">
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Gamken" EntityType="Self.Gamken" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GamingChickenModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Gamken">
+          <Key>
+            <PropertyRef Name="Gamken_ID" />
+          </Key>
+          <Property Name="Gamken_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Markings" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BroodCock" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BMarkings" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Owner1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Pullets" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FMarkings" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Owner2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="String" />
+          <Property Name="Gamken_Category_ID" Type="Int32" />
+        </EntityType>
+        <EntityContainer Name="GamingChickenEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Gamkens" EntityType="Self.Gamken" />
+          <EntitySet Name="Categories" EntityType="GamingChickenModel.Category" />
+        </EntityContainer>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Cat_ID" />
+          </Key>
+          <Property Name="Cat_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Cat_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GamingChickenModelStoreContainer" CdmEntityContainer="GamingChickenEntities">
+          <EntitySetMapping Name="Gamkens">
+            <EntityTypeMapping TypeName="GamingChickenModel.Gamken">
+              <MappingFragment StoreEntitySet="Gamken">
+                <ScalarProperty Name="Gamken_ID" ColumnName="Gamken_ID" />
+                <ScalarProperty Name="Markings" ColumnName="Markings" />
+                <ScalarProperty Name="BroodCock" ColumnName="BroodCock" />
+                <ScalarProperty Name="BMarkings" ColumnName="BMarkings" />
+                <ScalarProperty Name="Owner1" ColumnName="Owner1" />
+                <ScalarProperty Name="Pullets" ColumnName="Pullets" />
+                <ScalarProperty Name="FMarkings" ColumnName="FMarkings" />
+                <ScalarProperty Name="Owner2" ColumnName="Owner2" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Gamken_Category_ID" ColumnName="Gamken_Category_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="GamingChickenModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="Cat_Name" ColumnName="Cat_Name" />
+                <ScalarProperty Name="Cat_ID" ColumnName="Cat_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,81 @@
+﻿@model IEnumerable<GAMINNGCHICKEN.Gamken>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Markings)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BroodCock)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BMarkings)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Owner1)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Pullets)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FMarkings)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Owner2)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.Gamken_Category_ID)
+        </th>*@
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Markings)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BroodCock)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BMarkings)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Owner1)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Pullets)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FMarkings)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Owner2)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Date)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.Gamken_Category_ID)
+        </td>*@
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Gamken_ID }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Gamken_ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Gamken_ID })
+        </td>
+    </tr>
+}
+
+</table>

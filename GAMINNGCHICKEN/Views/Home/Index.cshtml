@@ -1,0 +1,124 @@
+﻿@model GAMINNGCHICKEN.Gamken
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+    <div>
+        <hr />
+
+        <div class="row">
+            @using (Html.BeginForm("Search", "Home", FormMethod.Get, new { @class = "search-container d-inline", id = "searchForm" }))
+            {
+                <div class="col-auto">
+                    @Html.LabelFor(model => model.Gamken_Category_ID, "Category", htmlAttributes: new { @class = "control-label" })
+
+                    @Html.DropDownListFor(model => model.Gamken_Category_ID, (IEnumerable<SelectListItem>)ViewBag.Categories, "Select a category", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Gamken_Category_ID, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-auto">
+                    @Html.Label("query", "Search")
+                    <input type="search"
+                           id="searchInput"
+                           name="query"
+                           class="form-control search-input"
+                           placeholder="Search Marking..."
+                           aria-label="Search query"
+                           value="@(ViewBag.CurrentQuery ?? "")" />
+                </div>
+
+                <div class="col-auto mt-2">
+                    <button type="submit" class="btn btn-primary" aria-label="Search">Search</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearField()" aria-label="Clear">Clear</button>
+                </div>
+            }
+             <sub class="text-danger mt-3" data-field="ErrorMessage" id="errorMsg">  </sub>
+        </div>
+
+        <hr />
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle border-dark">
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Markings)</td>
+                        <td data-field="Markings">@Html.DisplayFor(model => model.Markings)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.BroodCock)</td>
+                        <td data-field="BroodCock">@Html.DisplayFor(model => model.BroodCock)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.BMarkings)</td>
+                        <td data-field="BMarkings">@Html.DisplayFor(model => model.BMarkings)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Owner1)</td>
+                        <td data-field="Owner1">@Html.DisplayFor(model => model.Owner1)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Pullets)</td>
+                        <td data-field="Pullets">@Html.DisplayFor(model => model.Pullets)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.FMarkings)</td>
+                        <td data-field="FMarkings">@Html.DisplayFor(model => model.FMarkings)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Owner2)</td>
+                        <td data-field="Owner2">@Html.DisplayFor(model => model.Owner2)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Date)</td>
+                        <td data-field="Date">@Html.DisplayFor(model => model.Date)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    @*<p class="mt-3">
+        @Html.ActionLink("Edit", "Edit", new { id = Model.Gamken_ID }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>*@
+
+</main>
+
+<script>
+    function clearField() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('errorMsg').innerHTML = '';
+    }
+
+    $(function () {
+        $('#searchForm').on('submit', function (e) {
+            e.preventDefault();
+            var url = $(this).attr('action');
+            var data = $(this).serialize();
+
+            $.get(url, data, function (json) {
+                console.log(json);
+                if (json != '') {
+                    $('[data-field="Markings"]').text(json.Markings);
+                    $('[data-field="BroodCock"]').text(json.BroodCock);
+                    $('[data-field="BMarkings"]').text(json.BMarkings);
+                    $('[data-field="Owner1"]').text(json.Owner1);
+                    $('[data-field="Pullets"]').text(json.Pullets);
+                    $('[data-field="FMarkings"]').text(json.FMarkings);
+                    $('[data-field="Owner2"]').text(json.Owner2);
+                    $('[data-field="Date"]').text(json.Date);
+                    $('[data-field="Gamken_Category_ID"]').text(json.Gamken_Category_ID);
+                } else {
+                    $('[data-field="ErrorMessage"]').text("No markings found.");
+                }
+                
+            })
+
+            .fail(function (xhr, status, error) {
+                console.error('Search request failed:', status, error);
+            });
+
+        });
+    });
+</script>

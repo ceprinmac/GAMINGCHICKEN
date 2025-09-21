@@ -1,0 +1,96 @@
+﻿@model GAMINNGCHICKEN.Gamken
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Gamken</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Markings)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Markings)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BroodCock)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BroodCock)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BMarkings)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BMarkings)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Owner1)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Owner1)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Pullets)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Pullets)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FMarkings)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FMarkings)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Owner2)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Owner2)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Date)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Gamken_Category_ID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Gamken_Category_ID)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>
